@@ -24,7 +24,7 @@ def parse_segment_coordinates(file_dir):
                 chrom =  line[1]
                 start = int(line[2])
                 end = int(line[3])
-                cn = int(line[4])
+                cn = int(float(line[4]))
                 segments_coordinates[name] = {'chrom':chrom, 'start':start, 'end':end,'cn':cn}
     return segments_coordinates
 def parse_scores2(file_dir):
@@ -87,8 +87,8 @@ def parse_rmcap(cmap_dir):
                 fD = dict(zip(head, fields))
                 chrom = fD['CMapId']
                 pos = int(float(fD['Position']))
-                cover = int(fD['Coverage'])
-                copynumber = int(fD['CopyNumber'])
+                cover = int(float(fD['Coverage']))
+                copynumber = int(float(fD['CopyNumber']))
                 fcn = float(fD['fractionalCopyNumber'])
                 cov['chr' + chrom][pos] = cover
                 cop['chr' + chrom][pos] = copynumber

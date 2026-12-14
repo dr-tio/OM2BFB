@@ -16,8 +16,8 @@ def parse_rmcap(cmap_dir):
                 fD = dict(zip(head, fields))
                 chrom = fD['CMapId']
                 pos = int(float(fD['Position']))
-                cover = int(fD['Coverage'])
-                copynumber = int(fD['CopyNumber'])
+                cover = int(float(fD['Coverage']))
+                copynumber = int(float(fD['CopyNumber']))
                 cov['chr' + chrom][pos] = cover
                 cop['chr' + chrom][pos] = copynumber
     return cov, cop

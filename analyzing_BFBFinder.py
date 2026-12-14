@@ -164,10 +164,11 @@ def calculate_score(segment_data, answer):
     euclidean = 7 * euclidean_distance(expect_foldback_dist, new_obs_foldback_dist)
     euclidean = euclidean + penalty * counter
     if (segment_number - merged_segments) == 1 :
-        return [4,4,4, 4, segment_data, 4, 4 ]
+        return [4, 4, 4, 4, segment_data, 4, 4, counter, euclidean, segment_number - merged_segments, args.norm]
     return [(euclidean + cn_score + float(args.segscore)) / ((segment_number - merged_segments) ** (float(args.norm))),
             cn_score,
-            foldback_score, float(args.segscore), segment_data, cosin_sim, euclidean ]
+            foldback_score, float(args.segscore), segment_data, cosin_sim, euclidean,
+            counter, euclidean, segment_number - merged_segments, args.norm]
 def convert_string(convertor, bfb):
     ans = ''
     for i in bfb:
